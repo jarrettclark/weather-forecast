@@ -78,13 +78,13 @@ def get_five_day_forecast(location: str) -> list:
 
     for day in daytime_periods:
         temperature = day.get("temperature")
-        relative_humidity = day.get("relativeHumidity")
-        humidity_value = relative_humidity.get("value")
+        precipitation = day.get("probabilityOfPrecipitation")
+        precipitation_value = precipitation.get("value")
         short_forecast = day.get("shortForecast")
 
         day_forecast = {
             "temperature": temperature,
-            "humidity": humidity_value,
+            "precipitation": precipitation_value,
             "clouds": short_forecast
         }
 
